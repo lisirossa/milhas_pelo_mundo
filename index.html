@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Milhas pelo Mundo — organize pesquisas de passagens award.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Milhas pelo Mundo</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Milhas pelo Mundo início">
+      <span class="brand-mark">✈</span>
+      <span><strong>Milhas pelo Mundo</strong><small>Encontre sua próxima emissão</small></span>
+    </a>
+    <button id="installBtn" class="button button-quiet hidden" type="button">Instalar app</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">SEU RADAR DE EMISSÕES AWARD</span>
+        <h1>O mundo cabe<br><em>nas suas milhas.</em></h1>
+        <p>Organize suas buscas, compare oportunidades e acompanhe suas rotas favoritas.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>✈</span><i></i><b>WORLD</b></div>
+    </section>
+
+    <section class="panel search-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">NOVA PESQUISA</span><h2>Para onde vamos?</h2></div>
+        <span class="step-pill">01 / PESQUISAR</span>
+      </div>
+
+      <div class="trip-tabs" role="group" aria-label="Tipo de viagem">
+        <button class="trip-tab active" data-trip="oneway" type="button">Somente ida</button>
+        <button class="trip-tab" data-trip="roundtrip" type="button">Ida e volta</button>
+        <button class="trip-tab" data-trip="multi" type="button">Multidestinos</button>
+      </div>
+
+      <form id="searchForm">
+        <div class="field-grid">
+          <label class="field">
+            <span>Origem</span>
+            <select id="originMode">
+              <option value="custom">Meus aeroportos favoritos</option>
+              <option value="brazil">Qualquer aeroporto do Brasil</option>
+              <option value="specific">Escolher aeroporto</option>
+            </select>
+          </label>
+          <label class="field" id="originSpecificWrap">
+            <span>Aeroporto de origem</span>
+            <select id="originAirport"></select>
+          </label>
+          <label class="field">
+            <span>Destino</span>
+            <select id="destinationMode">
+              <option value="world">Qualquer destino no mundo</option>
+              <option value="country">Escolher país/região</option>
+              <option value="airport">Escolher aeroporto</option>
+            </select>
+          </label>
+          <label class="field hidden" id="destinationValueWrap">
+            <span>País, região ou aeroporto</span>
+            <input id="destinationValue" placeholder="Ex.: Portugal ou LIS">
+          </label>
+          <label class="field">
+            <span>Data de ida</span>
+            <input id="departDate" type="date" value="2027-07-17" required>
+          </label>
+          <label class="field hidden" id="returnDateWrap">
+            <span>Data de volta</span>
+            <input id="returnDate" type="date" value="2027-07-26">
+          </label>
+          <label class="field">
+            <span>Flexibilidade</span>
+            <select id="flexDays">
+              <option value="0">Data exata</option>
+              <option value="3">± 3 dias</option>
+              <option value="7">± 7 dias</option>
+              <option value="15">± 15 dias</option>
+              <option value="30">Mês inteiro (± 30 dias)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Passageiros</span>
+            <select id="passengers">
+              <option value="1">1 adulto</option><option value="2">2 adultos</option>
+              <option value="3">3 adultos</option><option value="4">4 adultos</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Cabine</span>
+            <select id="cabin">
+              <option value="all">Todas as cabines</option>
+              <option value="economy">Econômica</option>
+              <option value="premium">Premium economy</option>
+              <option value="business">Executiva</option>
+              <option value="first">Primeira classe</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Escalas</span>
+            <select id="stops">
+              <option value="any">Qualquer quantidade</option>
+              <option value="0">Somente voos diretos</option>
+              <option value="1">Até 1 escala</option>
+              <option value="2">Até 2 escalas</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="multiLegs" class="multi-legs hidden">
+          <div class="multi-title"><strong>Trechos da viagem</strong><button id="addLeg" class="text-button" type="button">+ Adicionar trecho</button></div>
+          <div id="legsList"></div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="filter-heading"><strong>Programas para consultar</strong><span>Selecione um ou mais</span></div>
+        <div class="program-grid">
+          <label class="check-card"><input type="checkbox" name="program" value="Azul" checked><span class="check-dot"></span><span><b>Azul Fidelidade</b><small>Azul e parceiros</small></span></label>
+          <label class="check-card"><input type="checkbox" name="program" value="Smiles" checked><span class="check-dot"></span><span><b>Smiles</b><small>GOL e parceiros</small></span></label>
+          <label class="check-card"><input type="checkbox" name="program" value="LATAM Pass" checked><span class="check-dot"></span><span><b>LATAM Pass</b><small>LATAM e parceiros</small></span></label>
+          <label class="check-card"><input type="checkbox" name="program" value="Azul pelo Mundo" checked><span class="check-dot"></span><span><b>Azul pelo Mundo</b><small>Canal de parceiros</small></span></label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit"><span>⌕</span> Preparar pesquisa</button>
+          <button class="button button-secondary" id="resetBtn" type="reset">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" id="resultsSection">
+      <div class="section-heading results-heading">
+        <div><span class="eyebrow">PAINEL DE OPORTUNIDADES</span><h2>Resultados da pesquisa</h2></div>
+        <span class="result-count" id="resultCount">Aguardando pesquisa</span>
+      </div>
+      <div id="statusBox" class="status-box">
+        <span class="status-icon">✦</span>
+        <div><strong>Pronto para pesquisar</strong><p>Configure sua busca acima. Nesta versão inicial, as fontes de disponibilidade ainda não estão conectadas.</p></div>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+
+    <section class="panel saved-panel">
+      <div class="section-heading"><div><span class="eyebrow">ACESSO RÁPIDO</span><h2>Meus aeroportos</h2></div><span class="step-pill">PERSONALIZE</span></div>
+      <p class="muted">Escolha seus aeroportos habituais. Você pode adicionar qualquer código IATA de três letras.</p>
+      <div class="airport-entry"><input id="airportCode" maxlength="3" placeholder="Ex.: FLN" aria-label="Código IATA"><input id="airportName" placeholder="Nome ou cidade" aria-label="Nome do aeroporto"><button class="button button-secondary" id="addAirport" type="button">Adicionar</button></div>
+      <div id="airportChips" class="airport-chips"></div>
+      <p class="tiny-note">Sugestão inicial: FLN · NVT · CWB · POA · GRU · VCP · GIG. Os aeroportos são editáveis.</p>
+    </section>
+
+    <footer><span>✈ Milhas pelo Mundo</span><span>Versão 0.1 · Protótipo</span><a href="README.md">Sobre o projeto</a></footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

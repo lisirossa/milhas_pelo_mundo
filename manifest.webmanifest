@@ -1,0 +1,19 @@
+{
+  "name": "Milhas pelo Mundo",
+  "short_name": "Milhas pelo Mundo",
+  "description": "Organize pesquisas de passagens award.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "pt-BR"
+}
